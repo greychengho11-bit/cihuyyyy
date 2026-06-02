@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ The Jecen Geol Chronicles ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Quicksand:wght@400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #c084fc;
+  --purple-deep: #7c3aed;
+  --purple-light: #e9d5ff;
+  --blue: #60a5fa;
+  --blue-deep: #3b82f6;
+  --pink: #f9a8d4;
+  --pink-deep: #ec4899;
+  --gold: #fbbf24;
+  --gold-deep: #f59e0b;
+  --white-glow: #f0e6ff;
+  --bg-dark: #0d0a1a;
+  --bg-mid: #1a1030;
+  --card-bg: rgba(255,255,255,0.07);
+  --card-border: rgba(192,132,252,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--bg-dark);
+  color: #f0e6ff;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><text y='16' font-size='16'>💜</text></svg>") 10 10, auto;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--purple-deep); border-radius: 3px; }
+
+/* ============ LOADING SCREEN ============ */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0a1a 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease;
+}
+
+.loading-logo {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  background: linear-gradient(135deg, #c084fc, #f9a8d4, #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center; margin-bottom: 2rem;
+  animation: pulse-glow 2s ease-in-out infinite;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px rgba(192,132,252,0.5));
+}
+
+.loading-bar-container {
+  width: min(350px, 80vw);
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  border: 1px solid rgba(192,132,252,0.3);
+  overflow: hidden; margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.loading-bar {
+  height: 12px;
+  background: linear-gradient(90deg, #7c3aed, #c084fc, #f9a8d4, #fbbf24);
+  background-size: 200% 100%;
+  border-radius: 50px;
+  width: 0%;
+  transition: width 0.5s ease;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.loading-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: var(--purple-light);
+  text-align: center; min-height: 1.5rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.loading-stars {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+/* ============ CUTSCENE ============ */
+#cutscene {
+  position: fixed; inset: 0; z-index: 9998;
+  background: radial-gradient(ellipse at center, #110820 0%, #0a0614 100%);
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+
+.cutscene-line {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  color: var(--purple-light);
+  opacity: 0; margin: 0.4rem 0;
+  text-shadow: 0 0 20px rgba(192,132,252,0.5);
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.cutscene-line.visible { opacity: 1; transform: translateY(0); }
+
+.cutscene-hero-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(2rem, 6vw, 4rem);
+  background: linear-gradient(135deg, #fbbf24, #f9a8d4, #c084fc, #60a5fa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0; margin: 1.5rem 0;
+  filter: drop-shadow(0 0 30px rgba(251,191,36,0.5));
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.cutscene-hero-name.visible { opacity: 1; }
+
+#start-btn {
+  display: none;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  color: white; border: none; border-radius: 50px;
+  cursor: pointer; margin-top: 2rem;
+  box-shadow: 0 0 30px rgba(124,58,237,0.5), 0 0 60px rgba(192,132,252,0.2);
+  transition: all 0.3s ease;
+  animation: pulse-btn 2s ease-in-out infinite;
+}
+
+#start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(124,58,237,0.8);
+}
+
+/* ============ MAIN WEBSITE ============ */
+#main-site { display: none; }
+
+/* ============ PARTICLES ============ */
+#particle-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1000; overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  animation: floatUp linear forwards;
+  font-size: 1rem; pointer-events: none;
+  opacity: 0;
+}
+
+/* ============ MOOD POPUP ============ */
+#mood-popup {
+  position: fixed; inset: 0; z-index: 5000;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+
+.mood-card {
+  background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(236,72,153,0.2));
+  border: 2px solid rgba(192,132,252,0.4);
+  border-radius: 24px;
+  padding: 2.5rem;
+  max-width: 480px; width: 100%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(192,132,252,0.3);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mood-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #c084fc, #f9a8d4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.mood-subtitle { color: var(--purple-light); font-size: 0.95rem; margin-bottom: 2rem; }
+
+.mood-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.mood-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.95rem;
+  padding: 0.9rem 0.75rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(192,132,252,0.3);
+  border-radius: 16px; color: white;
+  cursor: pointer; transition: all 0.3s ease;
+  line-height: 1.4;
+}
+
+.mood-btn:hover {
+  background: rgba(192,132,252,0.2);
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--purple);
+  box-shadow: 0 8px 25px rgba(192,132,252,0.3);
+}
+
+/* ============ NOTIFICATION ============ */
+#notification {
+  position: fixed; top: 1.5rem; right: 1.5rem; z-index: 4000;
+  background: linear-gradient(135deg, rgba(124,58,237,0.9), rgba(236,72,153,0.8));
+  border: 1px solid rgba(249,168,212,0.4);
+  border-radius: 16px; padding: 1rem 1.5rem;
+  max-width: 280px; font-size: 0.9rem;
+  box-shadow: 0 8px 32px rgba(124,58,237,0.4);
+  opacity: 0; transform: translateX(120%);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: 'Fredoka One', cursive;
+}
+
+#notification.show { opacity: 1; transform: translateX(0); }
+
+/* ============ ACHIEVEMENT ============ */
+#achievement-popup {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(120px);
+  z-index: 4000;
+  background: linear-gradient(135deg, rgba(251,191,36,0.95), rgba(245,158,11,0.9));
+  border-radius: 16px; padding: 1rem 2rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  box-shadow: 0 8px 32px rgba(251,191,36,0.4);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: #1a0a00; font-family: 'Fredoka One', cursive;
+  white-space: nowrap;
+}
+
+#achievement-popup.show { transform: translateX(-50%) translateY(0); }
+
+/* ============ HERO SECTION ============ */
+.hero-section {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #1a0a2e 0%, #0d0a1a 60%, #0a0614 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding: 2rem;
+  text-align: center;
+}
+
+.hero-bg-stars {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+.hero-chibi {
+  font-size: clamp(5rem, 15vw, 9rem);
+  animation: chibi-idle 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(249,168,212,0.5));
+  margin-bottom: 1rem; position: relative; z-index: 2;
+}
+
+.hero-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  background: linear-gradient(135deg, #fbbf24, #f9a8d4, #c084fc);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(251,191,36,0.4));
+  margin-bottom: 1rem; position: relative; z-index: 2;
+}
+
+.status-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(192,132,252,0.25);
+  border-radius: 20px; padding: 1.5rem 2rem;
+  max-width: 420px; width: 100%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+  position: relative; z-index: 2; margin-bottom: 2rem;
+}
+
+.status-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase; margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.status-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin: 0.6rem 0; font-size: 0.9rem;
+  font-weight: 600; color: var(--purple-light);
+}
+
+.status-bar {
+  flex: 1; height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px; overflow: hidden;
+}
+
+.status-fill {
+  height: 100%; border-radius: 3px;
+  animation: fillBar 2s ease forwards;
+}
+
+.fill-purple { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+.fill-blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.fill-pink { background: linear-gradient(90deg, #ec4899, #f9a8d4); }
+.fill-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
+  max-width: 900px; margin: 0 auto;
+  position: relative;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  text-align: center; margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, #c084fc, #f9a8d4, #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(192,132,252,0.3));
+}
+
+/* ============ BUFF BUTTON ============ */
+.buff-btn-wrapper { text-align: center; margin: 2rem 0; }
+
+#buff-btn {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(135deg, #7c3aed, #c084fc, #ec4899);
+  background-size: 200% 200%;
+  border: none; border-radius: 50px; color: white;
+  cursor: pointer; position: relative; overflow: hidden;
+  box-shadow: 0 0 40px rgba(124,58,237,0.5), 0 0 80px rgba(192,132,252,0.2);
+  transition: all 0.3s ease;
+  animation: btn-glow 3s ease-in-out infinite, gradient-shift 3s ease infinite;
+  max-width: 100%;
+}
+
+#buff-btn::before {
+  content: ''; position: absolute; inset: -2px;
+  background: linear-gradient(135deg, #fbbf24, #c084fc, #f9a8d4, #fbbf24);
+  border-radius: 50px; z-index: -1;
+  animation: rotate-border 3s linear infinite;
+}
+
+#buff-btn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 0 60px rgba(124,58,237,0.8), 0 20px 40px rgba(0,0,0,0.3);
+}
+
+#buff-btn:active { transform: scale(0.98); }
+
+.buff-message {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--pink);
+  margin-top: 1rem; min-height: 2rem;
+  animation: fadeInUp 0.5s ease;
+  text-shadow: 0 0 20px rgba(249,168,212,0.5);
+}
+
+/* ============ QUEST ROADMAP ============ */
+.quest-map {
+  display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;
+}
+
+.quest-item {
+  display: flex; align-items: center; gap: 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: 16px; padding: 1.2rem 1.5rem;
+  cursor: pointer; transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+}
+
+.quest-item::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(236,72,153,0.05));
+  opacity: 0; transition: opacity 0.3s;
+}
+
+.quest-item:hover { transform: translateX(8px); border-color: var(--purple); }
+.quest-item:hover::before { opacity: 1; }
+
+.quest-item.done { border-color: rgba(251,191,36,0.4); }
+.quest-item.done .quest-icon { animation: pulse-glow 2s ease-in-out infinite; }
+.quest-item.active { border-color: rgba(192,132,252,0.5); box-shadow: 0 0 20px rgba(192,132,252,0.2); }
+
+.quest-icon { font-size: 2rem; flex-shrink: 0; }
+.quest-content { flex: 1; }
+.quest-name { font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin-bottom: 0.25rem; }
+.quest-status { font-size: 0.8rem; opacity: 0.7; }
+
+.quest-detail {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  color: var(--purple-light); font-size: 0.9rem; font-weight: 600;
+}
+
+.quest-detail.open { max-height: 100px; padding-top: 0.75rem; }
+
+/* ============ ACHIEVEMENT ============ */
+.achievements-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem; margin-top: 1rem;
+}
+
+.achievement-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: 16px; padding: 1.2rem;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+}
+
+.achievement-card.unlocked {
+  border-color: rgba(251,191,36,0.5);
+  background: rgba(251,191,36,0.08);
+  box-shadow: 0 0 20px rgba(251,191,36,0.2);
+}
+
+.achievement-card:hover { transform: translateY(-4px) scale(1.03); }
+
+.achievement-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.achievement-name { font-family: 'Fredoka One', cursive; font-size: 0.8rem; color: var(--purple-light); }
+.achievement-locked { opacity: 0.4; filter: grayscale(1); }
+
+.achievement-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-radius: 50%; width: 20px; height: 20px;
+  font-size: 10px; display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+
+.achievement-card.unlocked .achievement-badge { display: flex; }
+
+/* ============ LOVE LETTER ============ */
+.scroll-container {
+  background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(192,132,252,0.05));
+  border: 2px solid rgba(251,191,36,0.3);
+  border-radius: 24px; padding: 3rem 2.5rem;
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 40px rgba(251,191,36,0.1), inset 0 0 60px rgba(0,0,0,0.2);
+}
+
+.scroll-container::before, .scroll-container::after {
+  content: '〜'; font-size: 3rem; color: rgba(251,191,36,0.3);
+  position: absolute; line-height: 1;
+}
+
+.scroll-container::before { top: 1rem; left: 1.5rem; }
+.scroll-container::after { bottom: 1rem; right: 1.5rem; transform: rotate(180deg); }
+
+.letter-text {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-weight: 500; line-height: 2;
+  color: var(--white-glow);
+  text-align: center;
+}
+
+.letter-text p { margin-bottom: 0.5rem; }
+.letter-signature {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, #f9a8d4, #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 1rem;
+}
+
+/* ============ MINI GAME ============ */
+.game-arena {
+  background: radial-gradient(ellipse at center, rgba(124,58,237,0.15), transparent);
+  border: 2px solid rgba(192,132,252,0.2);
+  border-radius: 24px; padding: 2rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+
+.boss-sprite {
+  font-size: clamp(3rem, 10vw, 5rem);
+  animation: boss-idle 2s ease-in-out infinite;
+  display: block; margin: 0 auto 1rem;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 0 20px rgba(239,68,68,0.5));
+}
+
+.boss-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.2rem; color: #ef4444;
+  text-shadow: 0 0 20px rgba(239,68,68,0.5);
+  margin-bottom: 0.5rem;
+}
+
+.boss-dialog {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.9rem; color: #fca5a5;
+  margin-bottom: 1.5rem; min-height: 1.5rem;
+  font-style: italic;
+}
+
+.hp-container { margin: 1rem 0; }
+.hp-label { font-family: 'Fredoka One', cursive; font-size: 0.85rem; color: #fca5a5; margin-bottom: 0.5rem; }
+.hp-bar { height: 16px; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; border: 1px solid rgba(239,68,68,0.3); }
+.hp-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #ef4444, #f87171); border-radius: 8px; transition: width 0.5s ease; }
+
+.damage-popup {
+  position: absolute; font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.5rem; color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251,191,36,0.8);
+  pointer-events: none; animation: damageFloat 1s ease forwards;
+  top: 30%; left: 50%; transform: translateX(-50%);
+  font-weight: bold;
+}
+
+#attack-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem; padding: 1rem 2rem;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  border: none; border-radius: 50px; color: white;
+  cursor: pointer; transition: all 0.2s ease;
+  box-shadow: 0 0 20px rgba(239,68,68,0.4);
+  margin: 0.5rem;
+}
+
+#attack-btn:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(239,68,68,0.7); }
+#attack-btn:active { transform: scale(0.95); }
+#attack-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.victory-banner {
+  display: none; text-align: center; padding: 2rem;
+}
+
+.victory-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, #fbbf24, #f9a8d4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* ============ TREASURE CHEST ============ */
+.chest-container { text-align: center; padding: 2rem; }
+.chest-icon {
+  font-size: clamp(4rem, 12vw, 7rem);
+  cursor: pointer; transition: all 0.3s ease;
+  animation: chest-float 3s ease-in-out infinite;
+  display: block; margin: 0 auto 1.5rem;
+  filter: drop-shadow(0 0 30px rgba(251,191,36,0.5));
+}
+
+.chest-icon:hover { transform: scale(1.1) rotate(-5deg); }
+.chest-icon:active { transform: scale(0.95); }
+
+.chest-message {
+  background: rgba(251,191,36,0.1);
+  border: 2px solid rgba(251,191,36,0.3);
+  border-radius: 20px; padding: 1.5rem 2rem;
+  display: none;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem; line-height: 1.8;
+  color: var(--white-glow);
+  text-align: center;
+}
+
+/* ============ WALL OF SUPPORT ============ */
+.sticky-wall {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem; margin-top: 1rem;
+}
+
+.sticky-note {
+  background: var(--color);
+  border-radius: 4px 16px 16px 4px;
+  padding: 1rem; font-family: 'Quicksand', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  color: #1a0a2e; text-align: center;
+  min-height: 100px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 4px 4px 15px rgba(0,0,0,0.3);
+  transform: rotate(var(--rot));
+}
+
+.sticky-note:hover { transform: rotate(0) scale(1.05) translateY(-4px); box-shadow: 8px 8px 25px rgba(0,0,0,0.4); }
+
+/* ============ HEART COUNTER ============ */
+.heart-counter {
+  text-align: center; padding: 2rem;
+}
+
+.heart-counter-display {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  background: linear-gradient(135deg, #ec4899, #f9a8d4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 1rem 0;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.heart-counter-label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem; color: var(--pink); margin-bottom: 1.5rem;
+}
+
+#heart-btn {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  background: none; border: none; cursor: pointer;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 0 10px rgba(236,72,153,0.3));
+}
+
+#heart-btn:hover { transform: scale(1.15); filter: drop-shadow(0 0 20px rgba(236,72,153,0.7)); }
+#heart-btn:active { transform: scale(0.9); }
+
+/* ============ ENDING ============ */
+.ending-section {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #0d0820 0%, #050310 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 3rem 2rem;
+  position: relative; overflow: hidden;
+}
+
+.ending-line {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--purple-light); margin: 0.5rem 0;
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.8s ease;
+  text-shadow: 0 0 20px rgba(192,132,252,0.3);
+}
+
+.ending-line.visible { opacity: 1; transform: translateY(0); }
+
+.ending-names {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  background: linear-gradient(135deg, #ec4899, #f9a8d4, #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 1rem 0;
+  opacity: 0; transform: scale(0.9);
+  transition: all 1s ease;
+  filter: drop-shadow(0 0 20px rgba(249,168,212,0.4));
+}
+
+.ending-names.visible { opacity: 1; transform: scale(1); }
+
+#final-btn {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(135deg, #ec4899, #f9a8d4, #fbbf24);
+  background-size: 200% 200%;
+  border: none; border-radius: 50px; color: #1a0a2e;
+  cursor: pointer; font-weight: bold;
+  box-shadow: 0 0 40px rgba(236,72,153,0.5);
+  animation: gradient-shift 3s ease infinite, pulse-btn 2s ease-in-out infinite;
+  transition: all 0.3s ease;
+  margin-top: 2rem; opacity: 0;
+  transition: opacity 1s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 100%;
+}
+
+#final-btn.visible { opacity: 1; }
+#final-btn:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 0 60px rgba(236,72,153,0.8); }
+
+.ending-gift-msg {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--gold); margin: 1rem 0;
+  opacity: 0; transition: opacity 1s ease;
+  text-shadow: 0 0 20px rgba(251,191,36,0.5);
+}
+
+.ending-gift-msg.visible { opacity: 1; }
+
+.final-tagline {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 700; color: var(--pink);
+  margin-top: 1.5rem; opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.final-tagline.visible { opacity: 1; }
+
+/* ============ SECRET ============ */
+#secret-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(20px);
+  display: none; align-items: center; justify-content: center;
+  padding: 2rem; flex-direction: column; text-align: center;
+}
+
+.secret-card {
+  background: linear-gradient(135deg, rgba(236,72,153,0.3), rgba(251,191,36,0.2));
+  border: 3px solid rgba(249,168,212,0.5);
+  border-radius: 30px; padding: 3rem 2.5rem;
+  max-width: 450px;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 80px rgba(236,72,153,0.4);
+}
+
+.secret-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, #fbbf24, #f9a8d4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 1.5rem;
+}
+
+.secret-text {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white-glow); line-height: 1.8; margin-bottom: 1.5rem;
+}
+
+.close-secret {
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  border: none; border-radius: 50px; color: white;
+  padding: 0.75rem 2rem; font-family: 'Fredoka One', cursive;
+  font-size: 1rem; cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-secret:hover { transform: scale(1.05); }
+
+/* ============ DIVIDER ============ */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192,132,252,0.3), rgba(249,168,212,0.3), transparent);
+  margin: 1rem auto; max-width: 600px;
+}
+
+/* ============ RANDOM MESSAGES ============ */
+.random-msg-section { padding: 3rem 1rem; text-align: center; }
+.random-msg-item {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.95rem;
+  color: var(--purple-light);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(192,132,252,0.15);
+  border-radius: 50px;
+  padding: 0.6rem 1.2rem; margin: 0.3rem auto;
+  max-width: 400px;
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(192,132,252,0.3)); }
+  50% { filter: drop-shadow(0 0 30px rgba(192,132,252,0.7)); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  100% { opacity: 0; transform: translateY(-200px) scale(0.5) rotate(20deg); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chibi-idle {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes boss-idle {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.05) rotate(3deg); }
+}
+
+@keyframes chest-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 0 30px rgba(124,58,237,0.5), 0 0 60px rgba(192,132,252,0.2); }
+  50% { box-shadow: 0 0 50px rgba(124,58,237,0.8), 0 0 100px rgba(192,132,252,0.3); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse-btn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes damageFloat {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -80px) scale(1.5); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes rotate-border {
+  from { transform: rotate(0deg); opacity: 0.5; }
+  to { transform: rotate(360deg); opacity: 0.5; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ============ HUG SCENE ============ */
+@keyframes auroraWave {
+  0%,100% { transform: scaleX(1) scaleY(1); opacity:0.6; }
+  50% { transform: scaleX(1.15) scaleY(1.2); opacity:1; }
+}
+@keyframes charBob {
+  0%,100% { transform: translateY(0) scaleX(1); }
+  50% { transform: translateY(-12px) scaleX(1); }
+}
+@keyframes charBobR {
+  0%,100% { transform: translateY(0) scaleX(-1); }
+  50% { transform: translateY(-12px) scaleX(-1); }
+}
+@keyframes hugPulse {
+  0%,100% { transform: translateX(-50%) scale(1); filter:drop-shadow(0 0 40px rgba(249,168,212,0.8)); }
+  50% { transform: translateX(-50%) scale(1.1); filter:drop-shadow(0 0 70px rgba(249,168,212,1)); }
+}
+@keyframes ringExpand {
+  0% { transform: translateX(-50%) scale(0.3); opacity:1; }
+  100% { transform: translateX(-50%) scale(4); opacity:0; }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .mood-options { grid-template-columns: 1fr 1fr; }
+  .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+  .sticky-wall { grid-template-columns: repeat(2, 1fr); }
+  .scroll-container { padding: 2rem 1.25rem; }
+  #notification { max-width: 220px; font-size: 0.8rem; }
+}
+
+/* Stars background */
+.star-bg {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, rgba(192,132,252,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, rgba(249,168,212,0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 60%, rgba(251,191,36,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 80%, rgba(96,165,250,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(192,132,252,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 70% 40%, rgba(249,168,212,0.6) 0%, transparent 100%);
+  pointer-events: none;
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+/* Mood response message */
+.mood-response {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem; line-height: 1.6;
+  color: var(--white-glow); text-align: center;
+  margin-top: 1rem; padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  display: none;
+}
+
+.badge-new {
+  display: inline-block;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1a0a00; font-size: 0.65rem; font-weight: 700;
+  padding: 2px 6px; border-radius: 4px;
+  vertical-align: middle; margin-left: 4px;
+  animation: pulse-btn 1s ease-in-out infinite;
+}
+
+/* ============ NAV ============ */
+.floating-nav {
+  position: fixed; bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex; gap: 0.5rem;
+  background: rgba(13,10,26,0.85);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: 50px; padding: 0.5rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.nav-btn {
+  font-size: 1.2rem; background: none;
+  border: none; cursor: pointer; padding: 0.4rem 0.6rem;
+  border-radius: 50%; transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.nav-btn:hover { background: rgba(192,132,252,0.2); transform: scale(1.2); }
+.nav-btn.active { background: rgba(124,58,237,0.3); }
+
+/* ============ SECTION BG VARIANTS ============ */
+.section-alt {
+  background: radial-gradient(ellipse at center, rgba(124,58,237,0.05) 0%, transparent 70%);
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLE CONTAINER -->
+<div id="particle-container"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="star-bg"></div>
+  <div class="loading-logo">⚔️ Pejuang Skripsi Quest ⚔️</div>
+  <div style="width:min(350px,80vw); margin-bottom:1.5rem;">
+    <div class="loading-bar-container">
+      <div class="loading-bar" id="loading-bar"></div>
+    </div>
+    <div class="loading-text" id="loading-text">Memuat dunia...</div>
+  </div>
+  <div style="font-family:'Fredoka One',cursive; font-size:0.85rem; color:rgba(192,132,252,0.5);">Dibuat dengan 💜 oleh Grey Lucuu</div>
+</div>
+
+<!-- CUTSCENE -->
+<div id="cutscene">
+  <div class="star-bg"></div>
+  <div id="cutscene-lines"></div>
+  <div class="cutscene-hero-name" id="hero-name-reveal">✨ JECEN GEOL ✨</div>
+  <button id="start-btn" onclick="startMain()">🎮 MULAI PETUALANGAN</button>
+</div>
+
+<!-- MOOD POPUP -->
+<div id="mood-popup">
+  <div class="mood-card">
+    <div class="mood-title">💜 Status Hero Hari Ini</div>
+    <p class="mood-subtitle">Hari ini Hero Jecen Geol lagi merasa bagaimana?</p>
+    <div class="mood-options">
+      <button class="mood-btn" onclick="selectMood('capek')">😵<br>Capek Banget</button>
+      <button class="mood-btn" onclick="selectMood('pusing')">🥲<br>Agak Pusing</button>
+      <button class="mood-btn" onclick="selectMood('semangat')">🙂<br>Lumayan Semangat</button>
+      <button class="mood-btn" onclick="selectMood('siap')">😎<br>Siap Menaklukkan!</button>
+    </div>
+    <div class="mood-response" id="mood-response"></div>
+  </div>
+</div>
+
+<!-- HUG CINEMATIC OVERLAY -->
+<div id="hug-cinematic" style="display:none; position:fixed; inset:0; z-index:10000; background:#000; overflow:hidden;">
+  <canvas id="hug-canvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+
+  <!-- SCENE ELEMENTS -->
+  <div id="hug-scene" style="position:absolute;inset:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12vh;">
+
+    <!-- Background sky layers -->
+    <div id="sky-layer" style="position:absolute;inset:0; background:radial-gradient(ellipse at 50% 40%, #1a0a3e 0%, #0a0518 100%); transition: background 2s ease;"></div>
+
+    <!-- Aurora / glow behind -->
+    <div id="aurora" style="position:absolute; width:100%; height:60%; bottom:20%; opacity:0; transition:opacity 2s ease;">
+      <div style="position:absolute; left:20%; width:60%; height:100%; background:radial-gradient(ellipse, rgba(192,132,252,0.25) 0%, rgba(249,168,212,0.15) 40%, transparent 70%); filter:blur(20px); animation:auroraWave 4s ease-in-out infinite;"></div>
+    </div>
+
+    <!-- Ground glow -->
+    <div id="ground-glow" style="position:absolute;bottom:0;left:0;right:0;height:30%; background:radial-gradient(ellipse at 50% 100%, rgba(192,132,252,0.15) 0%, transparent 70%); opacity:0; transition:opacity 2s ease;"></div>
+
+    <!-- GREY LUCUU character (left, runs in) -->
+    <div id="char-grey" style="position:absolute; bottom:10vh; left:-15%; font-size:clamp(5rem,14vw,8rem); transition:left 1.2s cubic-bezier(0.22,1,0.36,1), transform 0.4s ease; filter:drop-shadow(0 0 20px rgba(96,165,250,0.7)); transform:scaleX(1);">
+      🧑
+    </div>
+    <!-- Name label grey -->
+    <div id="label-grey" style="position:absolute; bottom:6vh; left:-15%; font-family:'Cinzel Decorative',cursive; font-size:clamp(0.6rem,1.5vw,0.9rem); color:#93c5fd; text-shadow:0 0 10px rgba(96,165,250,0.8); opacity:0; transition:opacity 0.5s ease, left 1.2s cubic-bezier(0.22,1,0.36,1); text-align:center; width:120px; margin-left:-10px;">Grey Lucuu</div>
+
+    <!-- JECEN GEOL character (right, runs in) -->
+    <div id="char-jecen" style="position:absolute; bottom:10vh; right:-15%; font-size:clamp(5rem,14vw,8rem); transition:right 1.2s cubic-bezier(0.22,1,0.36,1), transform 0.4s ease; filter:drop-shadow(0 0 20px rgba(249,168,212,0.7)); transform:scaleX(-1);">
+      👩‍🔬
+    </div>
+    <!-- Name label jecen -->
+    <div id="label-jecen" style="position:absolute; bottom:6vh; right:-15%; font-family:'Cinzel Decorative',cursive; font-size:clamp(0.6rem,1.5vw,0.9rem); color:#f9a8d4; text-shadow:0 0 10px rgba(249,168,212,0.8); opacity:0; transition:opacity 0.5s ease, right 1.2s cubic-bezier(0.22,1,0.36,1); text-align:center; width:120px; margin-right:-10px;">Jecen Geol</div>
+
+    <!-- HUG merged sprite (hidden until hug) -->
+    <div id="char-hug" style="position:absolute; bottom:10vh; left:50%; transform:translateX(-50%) scale(0); font-size:clamp(7rem,20vw,12rem); opacity:0; transition:opacity 0.5s ease, transform 0.6s cubic-bezier(0.175,0.885,0.32,1.275); filter:drop-shadow(0 0 40px rgba(249,168,212,0.9));">
+      🫂
+    </div>
+
+    <!-- Cinematic text lines -->
+    <div id="cin-text" style="position:absolute; top:8%; left:50%; transform:translateX(-50%); text-align:center; width:90%; max-width:500px;">
+      <div id="cin-line1" style="font-family:'Cinzel Decorative',cursive; font-size:clamp(0.85rem,2.2vw,1.2rem); color:rgba(192,132,252,0.9); margin-bottom:0.5rem; opacity:0; transform:translateY(10px); transition:all 0.7s ease; text-shadow:0 0 20px rgba(192,132,252,0.5);"></div>
+      <div id="cin-line2" style="font-family:'Cinzel Decorative',cursive; font-size:clamp(0.85rem,2.2vw,1.2rem); color:rgba(249,168,212,0.9); opacity:0; transform:translateY(10px); transition:all 0.7s ease; text-shadow:0 0 20px rgba(249,168,212,0.5);"></div>
+    </div>
+
+    <!-- BIG love text at climax -->
+    <div id="big-love" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); font-family:'Cinzel Decorative',cursive; font-size:clamp(2rem,7vw,4rem); background:linear-gradient(135deg,#fbbf24,#f9a8d4,#c084fc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; opacity:0; text-align:center; transition:all 0.8s cubic-bezier(0.175,0.885,0.32,1.275); filter:drop-shadow(0 0 30px rgba(249,168,212,0.5)); pointer-events:none; line-height:1.4; white-space:nowrap;">
+      ❤️ Selalu ❤️
+    </div>
+
+    <!-- Speed lines (run effect) -->
+    <div id="speed-lines" style="position:absolute;inset:0; opacity:0; transition:opacity 0.3s ease; pointer-events:none;">
+      <svg width="100%" height="100%" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;">
+        <defs><radialGradient id="slg" cx="50%" cy="50%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="rgba(192,132,252,0.06)"/></radialGradient></defs>
+        <rect width="400" height="400" fill="url(#slg)"/>
+        <line x1="200" y1="200" x2="0" y2="100" stroke="rgba(192,132,252,0.15)" stroke-width="1"/>
+        <line x1="200" y1="200" x2="400" y2="100" stroke="rgba(249,168,212,0.15)" stroke-width="1"/>
+        <line x1="200" y1="200" x2="0" y2="300" stroke="rgba(192,132,252,0.1)" stroke-width="0.8"/>
+        <line x1="200" y1="200" x2="400" y2="300" stroke="rgba(249,168,212,0.1)" stroke-width="0.8"/>
+        <line x1="200" y1="200" x2="100" y2="0" stroke="rgba(251,191,36,0.08)" stroke-width="0.6"/>
+        <line x1="200" y1="200" x2="300" y2="0" stroke="rgba(251,191,36,0.08)" stroke-width="0.6"/>
+        <line x1="200" y1="200" x2="0" y2="200" stroke="rgba(192,132,252,0.12)" stroke-width="1.2"/>
+        <line x1="200" y1="200" x2="400" y2="200" stroke="rgba(249,168,212,0.12)" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <!-- Impact flash ring -->
+    <div id="impact-ring" style="position:absolute; bottom:10vh; left:50%; transform:translateX(-50%) scale(0); width:clamp(100px,30vw,200px); height:clamp(100px,30vw,200px); border-radius:50%; border:4px solid rgba(251,191,36,0.8); opacity:0; transition:transform 0.5s ease, opacity 0.5s ease; box-shadow:0 0 40px rgba(251,191,36,0.5), inset 0 0 40px rgba(251,191,36,0.3);"></div>
+
+    <!-- Skip button -->
+    <button id="hug-skip" onclick="skipHugScene()" style="position:absolute; bottom:3vh; right:4%; font-family:'Fredoka One',cursive; font-size:0.8rem; color:rgba(255,255,255,0.4); background:none; border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:0.4rem 1rem; cursor:pointer; transition:all 0.3s ease; z-index:10001;">
+      Skip ▶
+    </button>
+  </div>
+</div>
+
+<!-- SECRET OVERLAY -->
+<div id="secret-overlay" style="display:none; flex-direction:column;">
+  <div class="secret-card">
+    <div class="secret-title">💖 SECRET MESSAGE UNLOCKED 💖</div>
+    <div class="secret-text">"Kalau dunia sedang berat,<br>ingat masih ada Grey Lucuu<br>yang selalu ada untuk Jecen Geol.<br><br>Selalu. 💜"</div>
+    <button class="close-secret" onclick="document.getElementById('secret-overlay').style.display='none'">✨ Tutup ✨</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification"></div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div id="achievement-popup">
+  <span id="ach-icon" style="font-size:1.5rem;">🏆</span>
+  <div>
+    <div style="font-size:0.7rem;opacity:0.8;">ACHIEVEMENT UNLOCKED!</div>
+    <div id="ach-name" style="font-size:0.95rem;">—</div>
+  </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="main-site">
+
+  <!-- FLOATING NAV -->
+  <nav class="floating-nav">
+    <button class="nav-btn" onclick="scrollTo('hero-section')" title="Home">🏠</button>
+    <button class="nav-btn" onclick="scrollTo('buff-section')" title="Buff">⚡</button>
+    <button class="nav-btn" onclick="scrollTo('quest-section')" title="Quest">📋</button>
+    <button class="nav-btn" onclick="scrollTo('game-section')" title="Game">⚔️</button>
+    <button class="nav-btn" onclick="scrollTo('letter-section')" title="Surat">💌</button>
+    <button class="nav-btn" onclick="scrollTo('ending-section')" title="Ending">⭐</button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="hero-section">
+    <div class="star-bg"></div>
+    <div class="chibi-wrapper" style="position:relative;z-index:2;">
+      <div class="hero-chibi" id="hero-chibi">👩‍🔬</div>
+    </div>
+    <div class="hero-name">JECEN GEOL</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:0.9rem;color:var(--gold);letter-spacing:2px;margin-bottom:1rem;position:relative;z-index:2;">✨ HERO PENELITI LEGENDARIS ✨</div>
+    <div class="status-card">
+      <div class="status-title">📊 CHARACTER STATUS</div>
+      <div class="status-item">
+        <span>📚</span>
+        <span style="min-width:120px;font-size:0.85rem;">Pejuang Skripsi</span>
+        <span style="color:var(--gold);font-size:0.85rem;">CLASS</span>
+      </div>
+      <div class="status-item">
+        <span>🧠</span>
+        <span style="min-width:80px;font-size:0.85rem;">INT</span>
+        <div class="status-bar"><div class="status-fill fill-blue" style="width:100%;animation-delay:0.2s;"></div></div>
+        <span style="color:var(--blue);font-size:0.8rem;">999+</span>
+      </div>
+      <div class="status-item">
+        <span>💪</span>
+        <span style="min-width:80px;font-size:0.85rem;">SEMANGAT</span>
+        <div class="status-bar"><div class="status-fill fill-purple" style="width:100%;animation-delay:0.4s;"></div></div>
+        <span style="color:var(--purple);font-size:0.8rem;">MAX</span>
+      </div>
+      <div class="status-item">
+        <span>❤️</span>
+        <span style="min-width:80px;font-size:0.85rem;">LOVE</span>
+        <div class="status-bar"><div class="status-fill fill-pink" style="width:100%;animation-delay:0.6s;"></div></div>
+        <span style="color:var(--pink);font-size:0.8rem;">∞</span>
+      </div>
+      <div class="status-item">
+        <span>⭐</span>
+        <span style="min-width:80px;font-size:0.85rem;">RANK</span>
+        <div class="status-bar"><div class="status-fill fill-gold" style="width:100%;animation-delay:0.8s;"></div></div>
+        <span style="color:var(--gold);font-size:0.8rem;">LEGENDARY</span>
+      </div>
+    </div>
+    <div style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:rgba(249,168,212,0.6);position:relative;z-index:2;">
+      ❤️ Love Support dari Grey Lucuu: UNLIMITED ❤️
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BUFF SECTION -->
+  <section class="section" id="buff-section">
+    <div class="section-title">⚡ BUFF SEMANGAT ⚡</div>
+    <div class="buff-btn-wrapper">
+      <button id="buff-btn" onclick="activateBuff()">✨ AKTIFKAN BUFF SEMANGAT ✨</button>
+    </div>
+    <div class="buff-message" id="buff-message"></div>
+
+    <!-- Random messages -->
+    <div class="random-msg-section" id="notif-wall">
+      <div style="font-family:'Fredoka One',cursive;font-size:0.9rem;color:var(--purple);margin-bottom:1rem;letter-spacing:1px;">💌 PESAN DARI GREY LUCUU</div>
+      <div class="random-msg-item" style="animation-delay:0.1s;">💌 Grey Lucuu mengirim pelukan virtual</div>
+      <div class="random-msg-item" style="animation-delay:0.2s;">🛡️ Shield Anti Overthinking aktif!</div>
+      <div class="random-msg-item" style="animation-delay:0.3s;">🔥 Skill Fokus Penelitian meningkat!</div>
+      <div class="random-msg-item" style="animation-delay:0.4s;">⚡ Stamina Akademik dipulihkan!</div>
+      <div class="random-msg-item" style="animation-delay:0.5s;">✨ Aura Calon Sarjana bersinar!</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- QUEST SECTION -->
+  <section class="section section-alt" id="quest-section">
+    <div class="section-title">🗺️ QUEST ROADMAP 🗺️</div>
+    <div class="quest-map">
+      <div class="quest-item done" onclick="toggleQuest(this, '🎉 Proposal sudah selesai! Kamu sudah membuktikan bahwa kamu bisa memulai. Langkah pertama yang terbesar sudah dilalui, hero! Grey Lucuu bangga banget sama kamu.')">
+        <div class="quest-icon">✅</div>
+        <div class="quest-content">
+          <div class="quest-name">Proposal</div>
+          <div class="quest-status" style="color:var(--gold);">COMPLETED ★ +1000 EXP</div>
+          <div class="quest-detail">🎉 Proposal sudah selesai! Kamu sudah membuktikan bahwa kamu bisa memulai. Langkah pertama yang terbesar sudah dilalui, hero! Grey Lucuu bangga banget sama kamu.</div>
+        </div>
+      </div>
+      <div class="quest-item active" onclick="toggleQuest(this, '🔥 Ini dia battleground sesungguhnya! Penelitian adalah inti dari segalanya. Kamu sedang mengumpulkan kekuatan untuk pertempuran besar. Setiap data yang terkumpul adalah pedang yang semakin tajam!')">
+        <div class="quest-icon">🔄</div>
+        <div class="quest-content">
+          <div class="quest-name">Penelitian</div>
+          <div class="quest-status" style="color:var(--purple);">IN PROGRESS — Sedang Berjuang!</div>
+          <div class="quest-detail">🔥 Ini dia battleground sesungguhnya! Penelitian adalah inti dari segalanya. Kamu sedang mengumpulkan kekuatan untuk pertempuran besar. Setiap data yang terkumpul adalah pedang yang semakin tajam!</div>
+        </div>
+      </div>
+      <div class="quest-item" onclick="toggleQuest(this, '⏰ Seminar Hasil sudah menunggu! Bayangkan momen itu — kamu berdiri dengan percaya diri mempresentasikan hasil kerja kerasmu. Kamu akan membuatnya takjub. Greylu percaya!')">
+        <div class="quest-icon">⏳</div>
+        <div class="quest-content">
+          <div class="quest-name">Seminar Hasil</div>
+          <div class="quest-status" style="color:rgba(192,132,252,0.5);">UPCOMING — Hampir tiba!</div>
+          <div class="quest-detail">⏰ Seminar Hasil sudah menunggu! Bayangkan momen itu — kamu berdiri dengan percaya diri mempresentasikan hasil kerja kerasmu. Kamu akan membuatnya takjub. Greylu percaya!</div>
+        </div>
+      </div>
+      <div class="quest-item" onclick="toggleQuest(this, '🔒 Sidang Akhir — Boss terakhir yang menunggu! Tapi kamu akan mengalahkannya. Kamu sudah mengalahkan begitu banyak boss sebelumnya. Boss terakhir pun tidak ada apa-apanya!')">
+        <div class="quest-icon">🔒</div>
+        <div class="quest-content">
+          <div class="quest-name">Sidang Akhir</div>
+          <div class="quest-status" style="color:rgba(255,255,255,0.3);">LOCKED — Belum waktunya</div>
+          <div class="quest-detail">🔒 Sidang Akhir — Boss terakhir yang menunggu! Tapi kamu akan mengalahkannya. Kamu sudah mengalahkan begitu banyak boss sebelumnya. Boss terakhir pun tidak ada apa-apanya!</div>
+        </div>
+      </div>
+      <div class="quest-item" onclick="toggleQuest(this, '🎓 WISUDA! Ini adalah hadiah terindah dari semua perjuanganmu. Bayangkan memakai toga, memegang ijazah, dan Grey Lucuu yang paling bangga di antara semua yang hadir!')">
+        <div class="quest-icon">🔒</div>
+        <div class="quest-content">
+          <div class="quest-name">Wisuda 🎓</div>
+          <div class="quest-status" style="color:rgba(255,255,255,0.3);">LOCKED — Final Reward!</div>
+          <div class="quest-detail">🎓 WISUDA! Ini adalah hadiah terindah dari semua perjuanganmu. Bayangkan memakai toga, memegang ijazah, dan Grey Lucuu yang paling bangga di antara semua yang hadir!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ACHIEVEMENT SECTION -->
+  <section class="section" id="achievement-section">
+    <div class="section-title">🏆 ACHIEVEMENT SYSTEM 🏆</div>
+    <div class="achievements-grid" id="achievements-grid">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LOVE LETTER SECTION -->
+  <section class="section section-alt" id="letter-section">
+    <div class="section-title">💌 SURAT DARI GREY LUCUU 💌</div>
+    <div class="scroll-container">
+      <div class="letter-text">
+        <p style="font-size:1.3rem;margin-bottom:1.5rem;">Halo Jecen Geol ❤️</p>
+        <p>Aku tahu penelitian dan skripsi kadang bikin capek,</p>
+        <p>bikin pusing, bahkan bikin ingin menyerah.</p>
+        <br>
+        <p>Tapi aku ingin kamu ingat satu hal.</p>
+        <br>
+        <p style="color:var(--gold);font-size:1.1rem;">Kamu sudah berjalan sangat jauh.</p>
+        <br>
+        <p>Setiap halaman yang kamu tulis.</p>
+        <p>Setiap revisi yang kamu kerjakan.</p>
+        <p>Setiap data yang kamu kumpulkan.</p>
+        <br>
+        <p>Semuanya adalah bukti kalau kamu sedang<br>memperjuangkan impianmu.</p>
+        <br>
+        <p style="color:var(--pink);">Aku percaya sama kamu.</p>
+        <p style="color:var(--pink);">Aku percaya sama kemampuanmu.</p>
+        <p style="color:var(--pink);">Dan aku bangga sama setiap langkah kecil yang kamu lakukan.</p>
+        <br>
+        <p>Kalau capek, istirahat.</p>
+        <p>Kalau sedih, cerita.</p>
+        <p>Kalau ragu, lihat lagi sejauh apa kamu sudah melangkah.</p>
+        <br>
+        <p style="color:var(--gold);font-size:1.05rem;">Karena buat aku, Jecen Geol sudah luar biasa.</p>
+        <br>
+        <p>Aku akan selalu mendukungmu sampai garis akhir.</p>
+        <br>
+        <div class="letter-signature">Dengan penuh cinta,<br>❤️ Grey Lucuu ❤️</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MINI GAME SECTION -->
+  <section class="section section-alt" id="game-section">
+    <div class="section-title">⚔️ LAWAN MONSTER REVISI ⚔️</div>
+    <div class="game-arena" id="game-arena">
+      <div id="battle-view">
+        <span class="boss-sprite" id="boss-sprite">👹</span>
+        <div class="boss-name">👹 MONSTER REVISI 👹</div>
+        <div class="boss-dialog" id="boss-dialog">"Hahaha! Aku adalah Revisi Bab 4! Kamu tidak akan lolos begitu saja!"</div>
+        <div class="hp-container">
+          <div class="hp-label">HP Boss: <span id="hp-text">100</span>%</div>
+          <div class="hp-bar"><div class="hp-fill" id="hp-fill" style="width:100%;"></div></div>
+        </div>
+        <button id="attack-btn" onclick="attackBoss()">⚔️ SERANG REVISI ⚔️</button>
+        <div style="font-family:'Fredoka One',cursive;font-size:0.8rem;color:rgba(192,132,252,0.5);margin-top:1rem;">💡 Tip: Kalahkan monster untuk unlock achievement!</div>
+      </div>
+      <div class="victory-banner" id="victory-banner">
+        <div style="font-size:4rem;animation:chibi-idle 2s ease-in-out infinite;">🎊</div>
+        <div class="victory-title">🎉 LEGENDARY VICTORY! 🎉</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--purple-light);margin:1rem 0;">Monster Revisi berhasil dikalahkan!</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--gold);">Jecen Geol mendapatkan +5000 EXP ⭐</div>
+        <div style="font-family:'Quicksand',sans-serif;font-size:0.9rem;color:var(--pink);margin-top:1rem;font-weight:700;">Grey Lucuu ikut senang!! 🎉💜</div>
+        <button onclick="resetGame()" style="margin-top:1.5rem;font-family:'Fredoka One',cursive;font-size:1rem;padding:0.75rem 2rem;background:linear-gradient(135deg,#7c3aed,#c084fc);border:none;border-radius:50px;color:white;cursor:pointer;">⚔️ Battle Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WALL OF SUPPORT -->
+  <section class="section" id="support-wall">
+    <div class="section-title">📌 WALL OF SUPPORT 📌</div>
+    <div class="sticky-wall" id="sticky-wall"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HEART COUNTER + TREASURE -->
+  <section class="section section-alt">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <!-- Heart Counter -->
+      <div style="text-align:center;">
+        <div class="section-title" style="font-size:1.1rem;">💝 Dukungan Hari Ini</div>
+        <div class="heart-counter-label">Grey Lucuu menyemangatimu</div>
+        <div class="heart-counter-display" id="heart-count">0</div>
+        <div style="font-size:0.8rem;color:rgba(192,132,252,0.5);font-family:'Fredoka One',cursive;margin-bottom:0.5rem;">kali hari ini</div>
+        <button id="heart-btn" onclick="addHeart()" title="Klik untuk semangat!">❤️</button>
+      </div>
+      <!-- Treasure Chest -->
+      <div style="text-align:center;">
+        <div class="section-title" style="font-size:1.1rem;">🎁 Peti Hadiah</div>
+        <div id="chest-status" style="font-family:'Fredoka One',cursive;font-size:0.85rem;color:var(--gold);margin-bottom:0.5rem;">🔒 Klik untuk buka!</div>
+        <span class="chest-icon" id="chest-icon" onclick="openChest()">🎁</span>
+        <div class="chest-message" id="chest-message">
+          <div style="font-size:1.5rem;margin-bottom:1rem;">🎁✨🎁</div>
+          <p>Kalau Jecen Geol berhasil menyelesaikan Seminar Hasil...</p>
+          <p style="color:var(--gold);margin:0.75rem 0;">Ada hadiah spesial yang sudah menunggu.</p>
+          <p>Hadiah ini dibuat khusus untuk Hero Peneliti Favoritku ❤️</p>
+          <p style="color:var(--pink);margin-top:0.75rem;">Jadi semangat terus yaa cantik. 💜</p>
+        </div>
+      </div>
+    </div>
+    <!-- Easter egg hint -->
+    <div style="text-align:center;margin-top:2rem;font-family:'Fredoka One',cursive;font-size:0.75rem;color:rgba(192,132,252,0.3);">
+      💡 Coba klik hati ❤️ di atas 5 kali...
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ENDING SECTION -->
+  <section class="ending-section" id="ending-section">
+    <div class="star-bg"></div>
+    <div id="ending-content" style="position:relative;z-index:2;max-width:600px;width:100%;">
+      <div class="ending-line" data-delay="0">"Quest ini memang tidak mudah."</div>
+      <div class="ending-line" data-delay="600">"Terkadang melelahkan."</div>
+      <div class="ending-line" data-delay="1200">"Terkadang membuat ingin menyerah."</div>
+      <div class="ending-line" data-delay="2000" style="color:var(--gold);font-size:1.5rem;">"Tapi..."</div>
+      <div class="ending-line" data-delay="2800">"Hero hebat bernama Jecen Geol"</div>
+      <div class="ending-line" data-delay="3400">"sudah berhasil melewati begitu banyak hal."</div>
+      <div class="ending-line" data-delay="4200">"Aku melihat semua perjuanganmu."</div>
+      <div class="ending-line" data-delay="5000" style="color:var(--pink);">"Aku bangga padamu."</div>
+      <div class="ending-line" data-delay="5800" style="color:var(--purple);">"Aku akan selalu mendukungmu."</div>
+
+      <div class="ending-names" id="ending-names" style="margin-top:2rem;">❤️ JECEN GEOL ❤️<br>❤️ GREY LUCUU ❤️</div>
+
+      <button id="final-btn" onclick="finalHug()">✨ KLAIM PELUKAN VIRTUAL ✨</button>
+
+      <div class="ending-gift-msg" id="ending-gift">🎁 ADA HADIAH SPESIAL DARI GREY LUCUU 🎁</div>
+      <div class="final-tagline" id="final-tagline">
+        "Grey Lucuu akan selalu jadi support system nomor satu<br>untuk Jecen Geol ❤️"
+      </div>
+    </div>
+  </section>
+
+</div><!-- end main-site -->
+
+<script>
+// ============ STATE ============
+let heartCount = 0;
+let heartClickCount = 0;
+let bossHP = 100;
+let achievements = {
+  'Bangun dan Berjuang': { icon: '🏆', unlocked: false },
+  'Pemburu Data': { icon: '🔍', unlocked: false },
+  'Penakluk Bab': { icon: '📖', unlocked: false },
+  'Penyintas Revisi': { icon: '⚔️', unlocked: false },
+  'Calon Sarjana': { icon: '🎓', unlocked: false },
+  'Kebanggaan Grey': { icon: '💜', unlocked: false },
+};
+let achOrder = Object.keys(achievements);
+let achIndex = 0;
+let endingTriggered = false;
+let moodDone = false;
+
+// ============ LOADING ============
+const loadingSteps = [
+  { text: "Menyiapkan Buff Semangat...", pct: 20 },
+  { text: "Memanggil Kekuatan Cinta...", pct: 40 },
+  { text: "Mengaktifkan Mode Pejuang Skripsi...", pct: 65 },
+  { text: "Loading Hero Terbaik...", pct: 85 },
+  { text: "Dunia siap untukmu ✨", pct: 100 },
+];
+
+let stepIdx = 0;
+function doLoading() {
+  if (stepIdx >= loadingSteps.length) {
+    setTimeout(startCutscene, 600);
+    return;
+  }
+  const s = loadingSteps[stepIdx++];
+  document.getElementById('loading-bar').style.width = s.pct + '%';
+  document.getElementById('loading-text').textContent = s.text;
+  document.getElementById('loading-text').style.animation = 'none';
+  void document.getElementById('loading-text').offsetWidth;
+  document.getElementById('loading-text').style.animation = '';
+  setTimeout(doLoading, 900);
+}
+setTimeout(doLoading, 400);
+
+// ============ CUTSCENE ============
+function startCutscene() {
+  document.getElementById('loading-screen').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.display = 'none';
+    document.getElementById('cutscene').style.display = 'flex';
+    runCutscene();
+  }, 800);
+}
+
+const cutsceneLines = [
+  "Di sebuah dunia penuh revisi...",
+  "Ada seorang hero yang sedang menjalankan misi besar...",
+  "Misi yang membutuhkan keberanian...",
+  "Kesabaran...",
+  "Dan kekuatan otak tingkat dewa...",
+];
+
+function runCutscene() {
+  const container = document.getElementById('cutscene-lines');
+  container.innerHTML = '';
+  cutsceneLines.forEach((line, i) => {
+    const el = document.createElement('div');
+    el.className = 'cutscene-line';
+    el.textContent = line;
+    container.appendChild(el);
+    setTimeout(() => { el.classList.add('visible'); }, i * 700 + 300);
+  });
+  setTimeout(() => {
+    document.getElementById('hero-name-reveal').classList.add('visible');
+    spawnParticles(20, ['✨','💫','⭐','💜','💖']);
+  }, cutsceneLines.length * 700 + 600);
+  setTimeout(() => {
+    document.getElementById('start-btn').style.display = 'block';
+  }, cutsceneLines.length * 700 + 1400);
+}
+
+function startMain() {
+  document.getElementById('cutscene').style.opacity = '0';
+  document.getElementById('cutscene').style.transition = 'opacity 0.8s ease';
+  setTimeout(() => {
+    document.getElementById('cutscene').style.display = 'none';
+    document.getElementById('main-site').style.display = 'block';
+    initMain();
+    setTimeout(() => {
+      document.getElementById('mood-popup').style.display = 'flex';
+    }, 800);
+  }, 800);
+}
+
+// ============ INIT ============
+function initMain() {
+  renderAchievements();
+  renderStickyWall();
+  setupEndingObserver();
+  startRandomNotifs();
+  setTimeout(() => unlockAchievement('Bangun dan Berjuang'), 2000);
+  spawnBgStars();
+}
+
+// ============ MOOD ============
+const moodData = {
+  capek: {
+    emoji: '😵',
+    msg: "😵 Capek itu tanda kamu sudah bekerja keras!\n\nIstirahatlah sebentar. Minum air. Tarik napas.\n\nGrey Lucuu lagi kirim energi +999 buat kamu. 💜\n\nKamu tidak harus sempurna hari ini. Cukup bertahan. Itu sudah luar biasa."
+  },
+  pusing: {
+    emoji: '🥲',
+    msg: "🥲 Pusing itu pertanda otakmu sedang bekerja luar biasa keras!\n\nAyo stretching sebentar, istirahat 5 menit.\n\nJangan lupa makan ya! Grey Lucuu tidak mau kamu pusing karena lapar! 🍱\n\nKamu pasti bisa melewati ini!"
+  },
+  semangat: {
+    emoji: '🙂',
+    msg: "🙂 Lumayan semangat itu sudah lebih dari cukup!\n\nMari kita jadikan hari ini produktif!\n\nGrey Lucuu bangga sama kamu yang tetap mau berjuang meski tidak selalu 100%. 💪\n\nYuk selesaikan satu hal kecil hari ini!"
+  },
+  siap: {
+    emoji: '😎',
+    msg: "😎 YEAHHH! Ini dia hero yang Grey Lucuu kenal!\n\nHari ini adalah hari yang tepat untuk menaklukkan skripsi!\n\nBuff semangat sudah aktif dari Grey Lucuu! 🔥✨\n\nAYO HABISI BAB ITU!"
+  }
+};
+
+function selectMood(mood) {
+  if (moodDone) { closeMoodPopup(); return; }
+  const data = moodData[mood];
+  const resp = document.getElementById('mood-response');
+  resp.innerHTML = data.msg.replace(/\n/g, '<br>');
+  resp.style.display = 'block';
+  spawnParticles(10, [data.emoji, '💜', '✨']);
+  moodDone = true;
+  setTimeout(closeMoodPopup, 3500);
+  unlockAchievement('Pemburu Data');
+}
+
+function closeMoodPopup() {
+  const p = document.getElementById('mood-popup');
+  p.style.opacity = '0'; p.style.transition = 'opacity 0.5s ease';
+  setTimeout(() => { p.style.display = 'none'; }, 500);
+}
+
+// ============ BUFF ============
+const buffMessages = [
+  "Jecen Geol pasti bisa! 💪",
+  "Sedikit lagi menuju kemenangan! ⚔️",
+  "Grey Lucuu bangga sama kamu! 💜",
+  "Kamu lebih kuat dari revisi! 🔥",
+  "Penelitianmu keren banget! 🌟",
+  "Jangan menyerah ya hero cantik! 💖",
+  "Fokus mode aktif! 🎯",
+  "Buff cinta +1000 berhasil diberikan! ✨",
+  "Kamu adalah hero terkuat yang aku tahu! ⭐",
+  "Otakmu genius, hatimu kuat! 🧠❤️",
+];
+
+function activateBuff() {
+  const msg = buffMessages[Math.floor(Math.random() * buffMessages.length)];
+  document.getElementById('buff-message').textContent = msg;
+  document.getElementById('buff-message').style.animation = 'none';
+  void document.getElementById('buff-message').offsetWidth;
+  document.getElementById('buff-message').style.animation = 'fadeInUp 0.5s ease';
+  spawnParticles(25, ['💜', '💖', '✨', '⭐', '💫', '🌟', '❤️']);
+  confettiBurst();
+  unlockAchievement('Penakluk Bab');
+  playClickSound();
+  // Button shake then glow
+  const btn = document.getElementById('buff-btn');
+  btn.style.animation = 'shake 0.4s ease, btn-glow 3s ease-in-out infinite 0.4s';
+  setTimeout(() => { btn.style.animation = 'btn-glow 3s ease-in-out infinite, gradient-shift 3s ease infinite'; }, 400);
+}
+
+// ============ QUEST ============
+function toggleQuest(el, msg) {
+  const detail = el.querySelector('.quest-detail');
+  if (detail.classList.contains('open')) {
+    detail.classList.remove('open');
+  } else {
+    document.querySelectorAll('.quest-detail.open').forEach(d => d.classList.remove('open'));
+    detail.classList.add('open');
+  }
+  spawnParticles(5, ['⚔️', '📚', '✨']);
+}
+
+// ============ ACHIEVEMENTS ============
+function renderAchievements() {
+  const grid = document.getElementById('achievements-grid');
+  grid.innerHTML = '';
+  achOrder.forEach(name => {
+    const a = achievements[name];
+    const el = document.createElement('div');
+    el.className = 'achievement-card' + (a.unlocked ? ' unlocked' : ' achievement-locked');
+    el.id = 'ach-' + name.replace(/\s/g, '-');
+    el.innerHTML = `<div class="achievement-badge">★</div>
+      <div class="achievement-icon">${a.unlocked ? a.icon : '🔒'}</div>
+      <div class="achievement-name">${a.unlocked ? name : '???'}</div>`;
+    el.onclick = () => { if (a.unlocked) spawnParticles(8, [a.icon, '🏆', '⭐']); };
+    grid.appendChild(el);
+  });
+}
+
+function unlockAchievement(name) {
+  if (!achievements[name] || achievements[name].unlocked) return;
+  achievements[name].unlocked = true;
+  renderAchievements();
+  // Show popup
+  document.getElementById('ach-icon').textContent = achievements[name].icon;
+  document.getElementById('ach-name').textContent = name;
+  const popup = document.getElementById('achievement-popup');
+  popup.classList.add('show');
+  spawnParticles(8, ['🏆', achievements[name].icon, '⭐']);
+  setTimeout(() => popup.classList.remove('show'), 3000);
+}
+
+// ============ MINI GAME ============
+const bossDialogs = [
+  '"Hahaha! Kamu tidak bisa mengalahkanku!"',
+  '"Revisi Bab 4 tidak akan pernah selesai!"',
+  '"Data-datamu tidak cukup kuat!"',
+  '"Menyerahlah... aku terlalu kuat!"',
+  '"N... tidak mungkin! Kamu masih berjuang?!"',
+  '"Aku... aku mulai kewalahan!"',
+  '"Tolong... jangan teruskan serangan!"',
+];
+
+function attackBoss() {
+  if (bossHP <= 0) return;
+  const damage = Math.floor(Math.random() * 18) + 8;
+  bossHP = Math.max(0, bossHP - damage);
+
+  // Show damage
+  const arena = document.getElementById('game-arena');
+  const dmg = document.createElement('div');
+  dmg.className = 'damage-popup';
+  dmg.textContent = '-' + damage;
+  dmg.style.left = (30 + Math.random() * 40) + '%';
+  arena.appendChild(dmg);
+  setTimeout(() => dmg.remove(), 1000);
+
+  // Update HP
+  document.getElementById('hp-fill').style.width = bossHP + '%';
+  document.getElementById('hp-text').textContent = bossHP;
+
+  // Boss dialog
+  const dialogIdx = Math.floor((100 - bossHP) / 14);
+  document.getElementById('boss-dialog').textContent = bossDialogs[Math.min(dialogIdx, bossDialogs.length - 1)];
+
+  // Boss sprite shake
+  const sprite = document.getElementById('boss-sprite');
+  sprite.style.animation = 'shake 0.3s ease';
+  setTimeout(() => { sprite.style.animation = 'boss-idle 2s ease-in-out infinite'; }, 300);
+
+  // Screen shake
+  arena.style.animation = 'shake 0.2s ease';
+  setTimeout(() => { arena.style.animation = ''; }, 200);
+
+  spawnParticles(3, ['⚔️', '💥', '✨']);
+  playClickSound();
+
+  if (bossHP <= 0) {
+    setTimeout(bossDead, 500);
+  }
+}
+
+function bossDead() {
+  document.getElementById('battle-view').style.display = 'none';
+  document.getElementById('victory-banner').style.display = 'block';
+  confettiBurst();
+  spawnParticles(30, ['🎉', '⭐', '💜', '🏆', '✨']);
+  unlockAchievement('Penyintas Revisi');
+  unlockAchievement('Calon Sarjana');
+}
+
+function resetGame() {
+  bossHP = 100;
+  document.getElementById('hp-fill').style.width = '100%';
+  document.getElementById('hp-text').textContent = '100';
+  document.getElementById('boss-dialog').textContent = '"Hahaha! Aku adalah Revisi Bab 4! Kamu tidak akan lolos begitu saja!"';
+  document.getElementById('battle-view').style.display = 'block';
+  document.getElementById('victory-banner').style.display = 'none';
+}
+
+// ============ STICKY WALL ============
+const stickyData = [
+  { text: "Aku bangga sama kamu 💜", color: "#e9d5ff" },
+  { text: "Kamu hebat banget ⭐", color: "#fde68a" },
+  { text: "Sedikit lagi! 🎯", color: "#fbcfe8" },
+  { text: "Aku selalu dukung kamu ❤️", color: "#bfdbfe" },
+  { text: "Jangan lupa makan ya! 🍱", color: "#bbf7d0" },
+  { text: "Jangan begadang terus 😴", color: "#fde68a" },
+  { text: "Kamu pasti bisa! 💪", color: "#e9d5ff" },
+  { text: "Grey Lucuu 💜 Jecen Geol", color: "#fbcfe8" },
+  { text: "Istirahat kalau capek 🌸", color: "#bfdbfe" },
+  { text: "Penelitianmu keren! 🌟", color: "#bbf7d0" },
+];
+const rots = ['-3deg','2deg','-1deg','3deg','-2deg','1deg','-3deg','2deg','0deg','-1deg'];
+
+function renderStickyWall() {
+  const wall = document.getElementById('sticky-wall');
+  stickyData.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'sticky-note';
+    el.style.setProperty('--color', s.color);
+    el.style.setProperty('--rot', rots[i % rots.length]);
+    el.textContent = s.text;
+    el.onclick = () => spawnParticles(5, ['💜','💖','✨']);
+    wall.appendChild(el);
+  });
+}
+
+// ============ HEART COUNTER ============
+function addHeart() {
+  heartCount++;
+  heartClickCount++;
+  document.getElementById('heart-count').textContent = heartCount;
+  spawnParticles(3, ['❤️', '💖', '💝']);
+  playClickSound();
+
+  if (heartClickCount >= 5 && !document.getElementById('secret-overlay').dataset.shown) {
+    document.getElementById('secret-overlay').dataset.shown = '1';
+    document.getElementById('secret-overlay').style.display = 'flex';
+    spawnParticles(20, ['💖','💗','💓','💕','❤️']);
+  }
+
+  unlockAchievement('Kebanggaan Grey');
+}
+
+// ============ TREASURE CHEST ============
+let chestOpened = false;
+function openChest() {
+  if (chestOpened) return;
+  chestOpened = true;
+  document.getElementById('chest-icon').textContent = '📦';
+  document.getElementById('chest-icon').style.animation = 'none';
+  document.getElementById('chest-status').textContent = '🎁 Terbuka!';
+  document.getElementById('chest-message').style.display = 'block';
+  document.getElementById('chest-message').style.animation = 'fadeInUp 0.5s ease';
+  spawnParticles(15, ['🎁', '✨', '⭐', '💜', '💖']);
+  confettiBurst();
+  playClickSound();
+}
+
+// ============ ENDING SECTION ============
+function setupEndingObserver() {
+  const section = document.getElementById('ending-section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !endingTriggered) {
+        endingTriggered = true;
+        triggerEnding();
+      }
+    });
+  }, { threshold: 0.3 });
+  obs.observe(section);
+}
+
+function triggerEnding() {
+  const lines = document.querySelectorAll('.ending-line');
+  lines.forEach(l => {
+    const delay = parseInt(l.dataset.delay || 0);
+    setTimeout(() => l.classList.add('visible'), delay);
+  });
+  const maxDelay = Math.max(...Array.from(lines).map(l => parseInt(l.dataset.delay || 0)));
+  setTimeout(() => {
+    document.getElementById('ending-names').classList.add('visible');
+    spawnParticles(20, ['💜','💖','⭐','✨']);
+  }, maxDelay + 800);
+  setTimeout(() => {
+    document.getElementById('final-btn').classList.add('visible');
+  }, maxDelay + 1600);
+}
+
+function finalHug() {
+  unlockAchievement('Kebanggaan Grey');
+  playClickSound();
+  // Lock scroll while scene plays
+  document.body.style.overflow = 'hidden';
+  startHugCinematic();
+}
+
+function startHugCinematic() {
+  const scene = document.getElementById('hug-cinematic');
+  scene.style.display = 'block';
+  scene.style.opacity = '0';
+  scene.style.transition = 'opacity 0.6s ease';
+  requestAnimationFrame(() => requestAnimationFrame(() => { scene.style.opacity = '1'; }));
+
+  // Start particle canvas
+  startHugParticles();
+
+  // PHASE 1 (0s): Characters off screen, text appears
+  setTimeout(() => {
+    showCinLine('cin-line1', '"Dari jauh...');
+  }, 600);
+
+  setTimeout(() => {
+    showCinLine('cin-line2', 'Grey Lucuu berlari menghampiri..."');
+  }, 1400);
+
+  // PHASE 2 (2s): Characters run in with speed lines
+  setTimeout(() => {
+    clearCinLines();
+    document.getElementById('speed-lines').style.opacity = '1';
+    // Grey runs from left
+    const grey = document.getElementById('char-grey');
+    const lgrey = document.getElementById('label-grey');
+    grey.style.left = '20%';
+    lgrey.style.left = 'calc(20% - 10px)';
+    lgrey.style.opacity = '1';
+    grey.style.animation = 'charBob 0.6s ease-in-out infinite';
+    // Jecen runs from right
+    const jecen = document.getElementById('char-jecen');
+    const ljecen = document.getElementById('label-jecen');
+    jecen.style.right = '20%';
+    ljecen.style.right = 'calc(20% - 10px)';
+    ljecen.style.opacity = '1';
+    jecen.style.animation = 'charBobR 0.6s ease-in-out infinite';
+    // Aurora starts
+    document.getElementById('aurora').style.opacity = '1';
+    document.getElementById('ground-glow').style.opacity = '1';
+  }, 2200);
+
+  // PHASE 2b (3.5s): They approach center
+  setTimeout(() => {
+    document.getElementById('speed-lines').style.opacity = '0';
+    showCinLine('cin-line1', 'Tidak peduli seberapa jauh...');
+    showCinLine('cin-line2', 'Grey Lucuu pasti akan ada untukmu 💜');
+    document.getElementById('char-grey').style.left = '32%';
+    document.getElementById('label-grey').style.left = 'calc(32% - 10px)';
+    document.getElementById('char-jecen').style.right = '32%';
+    document.getElementById('label-jecen').style.right = 'calc(32% - 10px)';
+  }, 3500);
+
+  // PHASE 3 (5.5s): They rush toward center — FINAL RUN
+  setTimeout(() => {
+    clearCinLines();
+    document.getElementById('speed-lines').style.opacity = '1';
+    document.getElementById('char-grey').style.left = 'calc(50% - clamp(60px,9vw,80px))';
+    document.getElementById('label-grey').style.left = 'calc(50% - clamp(70px,10vw,90px))';
+    document.getElementById('char-jecen').style.right = 'calc(50% - clamp(60px,9vw,80px))';
+    document.getElementById('label-jecen').style.right = 'calc(50% - clamp(70px,10vw,90px))';
+  }, 5500);
+
+  // PHASE 4 (6.8s): IMPACT — characters disappear, hug emoji appears + flash
+  setTimeout(() => {
+    document.getElementById('speed-lines').style.opacity = '0';
+    // Hide individual chars
+    document.getElementById('char-grey').style.opacity = '0';
+    document.getElementById('char-jecen').style.opacity = '0';
+    document.getElementById('label-grey').style.opacity = '0';
+    document.getElementById('label-jecen').style.opacity = '0';
+    // Impact ring
+    const ring = document.getElementById('impact-ring');
+    ring.style.opacity = '1';
+    ring.style.transform = 'translateX(-50%) scale(1)';
+    setTimeout(() => {
+      ring.style.transition = 'transform 0.8s ease, opacity 0.8s ease';
+      ring.style.transform = 'translateX(-50%) scale(4)';
+      ring.style.opacity = '0';
+    }, 50);
+    // Flash
+    flashScreen();
+    // Hug emoji
+    const hug = document.getElementById('char-hug');
+    hug.style.opacity = '1';
+    hug.style.transform = 'translateX(-50%) scale(1)';
+    hug.style.animation = 'hugPulse 2s ease-in-out infinite';
+    // Sky brightens
+    document.getElementById('sky-layer').style.background = 'radial-gradient(ellipse at 50% 30%, #2d0a5e 0%, #1a0a3e 50%, #0a0518 100%)';
+    // Burst particles from center
+    burstHugParticles();
+  }, 6800);
+
+  // PHASE 5 (8s): Love text
+  setTimeout(() => {
+    showCinLine('cin-line1', '');
+    showCinLine('cin-line2', '');
+    const bigLove = document.getElementById('big-love');
+    bigLove.style.opacity = '1';
+    bigLove.style.transform = 'translate(-50%,-50%) scale(1)';
+    confettiBurst(); confettiBurst();
+    spawnParticles(40, ['❤️','💖','💜','💗','💓','💕','🌟','✨','⭐','🎊']);
+  }, 8000);
+
+  // PHASE 6 (10s): Show final lines then close
+  setTimeout(() => {
+    showCinLine('cin-line1', '💜 Grey Lucuu selalu ada untukmu...');
+    showCinLine('cin-line2', 'sekarang, besok, dan selamanya ❤️');
+  }, 10000);
+
+  // PHASE 7 (13s): Close and show ending message
+  setTimeout(() => {
+    closeHugScene();
+  }, 13500);
+}
+
+function showCinLine(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(10px)';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  }));
+}
+
+function clearCinLines() {
+  ['cin-line1','cin-line2'].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.opacity = '0';
+  });
+}
+
+function flashScreen() {
+  const flash = document.createElement('div');
+  flash.style.cssText = 'position:absolute;inset:0;background:rgba(255,220,255,0.4);z-index:100;pointer-events:none;animation:fadeInUp 0.05s ease forwards;';
+  document.getElementById('hug-cinematic').appendChild(flash);
+  setTimeout(() => flash.remove(), 600);
+}
+
+let hugAnimFrame = null;
+let hugParticles = [];
+
+function startHugParticles() {
+  const canvas = document.getElementById('hug-canvas');
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  hugParticles = [];
+
+  function spawnStar() {
+    hugParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2 + 0.5,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -Math.random() * 0.5 - 0.2,
+      alpha: Math.random() * 0.6 + 0.2,
+      color: ['rgba(192,132,252,', 'rgba(249,168,212,', 'rgba(251,191,36,', 'rgba(96,165,250,'][Math.floor(Math.random()*4)],
+      type: 'star',
+    });
+  }
+
+  for (let i = 0; i < 60; i++) spawnStar();
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = hugParticles.length - 1; i >= 0; i--) {
+      const p = hugParticles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.type === 'star') {
+        p.alpha += (Math.random() - 0.5) * 0.05;
+        p.alpha = Math.max(0.1, Math.min(0.8, p.alpha));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color + p.alpha + ')';
+        ctx.fill();
+        if (p.y < -10) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+      } else if (p.type === 'heart') {
+        p.alpha -= 0.018;
+        p.size *= 0.995;
+        if (p.alpha <= 0) { hugParticles.splice(i, 1); continue; }
+        ctx.font = `${p.size}px serif`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillText(p.char, p.x, p.y);
+        ctx.globalAlpha = 1;
+      }
+    }
+    hugAnimFrame = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function burstHugParticles() {
+  const canvas = document.getElementById('hug-canvas');
+  const cx = canvas.width / 2, cy = canvas.height * 0.6;
+  const chars = ['❤️','💜','💖','✨','⭐','💫','💕'];
+  for (let i = 0; i < 35; i++) {
+    const angle = (Math.PI * 2 / 35) * i;
+    const speed = Math.random() * 4 + 2;
+    hugParticles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      size: Math.random() * 20 + 18,
+      alpha: 1,
+      char: chars[Math.floor(Math.random() * chars.length)],
+      type: 'heart',
+    });
+  }
+}
+
+function closeHugScene() {
+  const scene = document.getElementById('hug-cinematic');
+  scene.style.opacity = '0';
+  scene.style.transition = 'opacity 1s ease';
+  if (hugAnimFrame) cancelAnimationFrame(hugAnimFrame);
+  hugParticles = [];
+  setTimeout(() => {
+    scene.style.display = 'none';
+    document.body.style.overflow = '';
+    // Reset state for next time
+    resetHugScene();
+    // Show ending messages
+    document.getElementById('ending-gift').classList.add('visible');
+    document.getElementById('final-tagline').classList.add('visible');
+    confettiBurst(); confettiBurst();
+    spawnParticles(30, ['❤️','💜','✨','⭐']);
+  }, 1000);
+}
+
+function skipHugScene() {
+  const scene = document.getElementById('hug-cinematic');
+  scene.style.opacity = '0';
+  scene.style.transition = 'opacity 0.4s ease';
+  if (hugAnimFrame) cancelAnimationFrame(hugAnimFrame);
+  hugParticles = [];
+  setTimeout(() => {
+    scene.style.display = 'none';
+    document.body.style.overflow = '';
+    resetHugScene();
+    document.getElementById('ending-gift').classList.add('visible');
+    document.getElementById('final-tagline').classList.add('visible');
+    confettiBurst();
+    spawnParticles(20, ['❤️','💜','✨']);
+  }, 400);
+}
+
+function resetHugScene() {
+  // Reset all animated elements for potential replay
+  document.getElementById('char-grey').style.left = '-15%';
+  document.getElementById('char-grey').style.opacity = '1';
+  document.getElementById('char-grey').style.animation = '';
+  document.getElementById('char-jecen').style.right = '-15%';
+  document.getElementById('char-jecen').style.opacity = '1';
+  document.getElementById('char-jecen').style.animation = '';
+  document.getElementById('label-grey').style.opacity = '0';
+  document.getElementById('label-grey').style.left = '-15%';
+  document.getElementById('label-jecen').style.opacity = '0';
+  document.getElementById('label-jecen').style.right = '-15%';
+  document.getElementById('char-hug').style.opacity = '0';
+  document.getElementById('char-hug').style.transform = 'translateX(-50%) scale(0)';
+  document.getElementById('char-hug').style.animation = '';
+  document.getElementById('big-love').style.opacity = '0';
+  document.getElementById('big-love').style.transform = 'translate(-50%,-50%) scale(0)';
+  document.getElementById('aurora').style.opacity = '0';
+  document.getElementById('ground-glow').style.opacity = '0';
+  document.getElementById('speed-lines').style.opacity = '0';
+  document.getElementById('impact-ring').style.opacity = '0';
+  document.getElementById('impact-ring').style.transform = 'translateX(-50%) scale(0)';
+  document.getElementById('impact-ring').style.transition = '';
+  document.getElementById('sky-layer').style.background = 'radial-gradient(ellipse at 50% 40%, #1a0a3e 0%, #0a0518 100%)';
+  clearCinLines();
+}
+
+// ============ PARTICLES ============
+function spawnParticles(count, chars) {
+  const container = document.getElementById('particle-container');
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = chars[Math.floor(Math.random() * chars.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = (Math.random() * 60 + 20) + 'vh';
+      p.style.fontSize = (Math.random() * 1.2 + 0.6) + 'rem';
+      p.style.animationDuration = (Math.random() * 1.5 + 1) + 's';
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }, i * 80);
+  }
+}
+
+// ============ CONFETTI ============
+function confettiBurst() {
+  const colors = ['#c084fc','#f9a8d4','#fbbf24','#60a5fa','#34d399','#f87171'];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.style.cssText = `
+        position:fixed; top:-10px; z-index:9999; pointer-events:none;
+        left:${Math.random()*100}vw;
+        width:${Math.random()*8+4}px; height:${Math.random()*8+4}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        animation:confettiFall ${Math.random()*2+1.5}s ease forwards;
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3500);
+    }, i * 50);
+  }
+}
+
+// ============ SOUND (Web Audio API) ============
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  return audioCtx;
+}
+
+function playClickSound() {
+  try {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(523, ctx.currentTime);
+    osc.frequency.setValueAtTime(659, ctx.currentTime + 0.1);
+    osc.frequency.setValueAtTime(784, ctx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.5);
+  } catch(e) {}
+}
+
+// ============ RANDOM NOTIFICATIONS ============
+const notifMessages = [
+  "💌 Grey Lucuu mengirim pelukan virtual",
+  "🛡️ Shield Anti Overthinking aktif!",
+  "🔥 Skill Fokus Penelitian meningkat!",
+  "⚡ Stamina Akademik dipulihkan!",
+  "✨ Aura Calon Sarjana bersinar!",
+  "💜 Grey Lucuu lagi mikirin kamu~",
+  "🌟 Power-up Semangat +500 diterima!",
+  "🎵 Sebentar lagi pasti selesai!",
+];
+
+function startRandomNotifs() {
+  setInterval(() => {
+    const msg = notifMessages[Math.floor(Math.random() * notifMessages.length)];
+    showNotification(msg);
+  }, 12000);
+}
+
+function showNotification(msg) {
+  const notif = document.getElementById('notification');
+  notif.textContent = msg;
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 4000);
+}
+
+// ============ STARS ============
+function spawnBgStars() {
+  document.querySelectorAll('.star-bg').forEach(bg => {
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('div');
+      const size = Math.random() * 3 + 1;
+      s.style.cssText = `
+        position:absolute;
+        width:${size}px; height:${size}px;
+        background:${['#fff','#c084fc','#f9a8d4','#fbbf24','#60a5fa'][Math.floor(Math.random()*5)]};
+        border-radius:50%;
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        animation:star-twinkle ${Math.random()*3+2}s ease-in-out infinite;
+        animation-delay:${Math.random()*3}s;
+        pointer-events:none;
+      `;
+      bg.appendChild(s);
+    }
+  });
+}
+
+// ============ SCROLL HELPER ============
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Auto-trigger first notif after a bit
+setTimeout(() => showNotification("💌 Grey Lucuu mengirim pelukan virtual"), 5000);
+</script>
+</body>
+</html>
